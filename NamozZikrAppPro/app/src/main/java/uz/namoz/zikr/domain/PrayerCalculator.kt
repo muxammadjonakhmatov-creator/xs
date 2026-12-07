@@ -153,7 +153,7 @@ object PrayerCalculator {
     private fun asrTime(jd: Double, factor: Double, latitude: Double): Double {
         val (decl, _) = sunDeclinationAndEqTime(jd)
         val lat = Math.toRadians(latitude)
-        val angle = -atan(1.0 / (factor + tan(abs(lat - decl))))
+        val angle = atan(1.0 / (factor + tan(abs(lat - decl))))
         val noon = midDay(jd)
         val cosHa = (sin(angle) - sin(decl) * sin(lat)) / (cos(decl) * cos(lat))
         val ha = Math.toDegrees(acos(cosHa.coerceIn(-1.0, 1.0))) / 15.0
